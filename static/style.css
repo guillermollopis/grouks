@@ -1,0 +1,2977 @@
+/* Grouk Demo - X/Twitter Dark Mode Clone */
+
+/* CSS Variables - X's exact dark mode colors */
+:root {
+    --bg-primary: #000000;
+    --bg-secondary: #16181c;
+    --bg-tertiary: #202327;
+    --bg-hover: #181818;
+    --bg-modal: rgba(91, 112, 131, 0.4);
+
+    --text-primary: #e7e9ea;
+    --text-secondary: #71767b;
+    --text-tertiary: #536471;
+
+    --accent-blue: #1d9bf0;
+    --accent-blue-hover: #1a8cd8;
+    --accent-green: #00ba7c;
+    --accent-pink: #f91880;
+    --accent-gold: #ffd400;
+
+    --border-color: #2f3336;
+    --border-light: #38444d;
+
+    --font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+}
+
+/* Reset */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: var(--font-family);
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    min-height: 100vh;
+    min-width: 1000px;
+}
+
+a {
+    color: inherit;
+    text-decoration: none;
+}
+
+/* Main Layout */
+.container {
+    display: flex;
+    max-width: 1265px;
+    margin: 0 auto;
+}
+
+/* Left Sidebar */
+.sidebar-left {
+    width: 275px;
+    height: 100vh;
+    position: sticky;
+    top: 0;
+    padding: 0 12px;
+    display: flex;
+    flex-direction: column;
+}
+
+.logo {
+    padding: 12px;
+    margin-bottom: 4px;
+}
+
+.logo svg {
+    width: 32px;
+    height: 32px;
+    fill: var(--text-primary);
+}
+
+.nav-menu {
+    display: flex;
+    flex-direction: column;
+}
+
+.nav-item {
+    display: flex;
+    align-items: center;
+    padding: 12px;
+    border-radius: 9999px;
+    transition: background-color 0.2s;
+    cursor: pointer;
+    font-size: 20px;
+    font-weight: 400;
+}
+
+.nav-item:hover {
+    background-color: var(--bg-tertiary);
+}
+
+.nav-item.active {
+    font-weight: 700;
+}
+
+.nav-item svg {
+    width: 26px;
+    height: 26px;
+    margin-right: 20px;
+    fill: var(--text-primary);
+}
+
+.nav-item span {
+    margin-right: 16px;
+}
+
+.post-btn {
+    background-color: var(--accent-blue);
+    color: white;
+    border: none;
+    border-radius: 9999px;
+    padding: 16px 32px;
+    font-size: 17px;
+    font-weight: 700;
+    cursor: pointer;
+    margin-top: 16px;
+    width: 90%;
+    transition: background-color 0.2s;
+}
+
+.post-btn:hover {
+    background-color: var(--accent-blue-hover);
+}
+
+.user-menu {
+    margin-top: auto;
+    padding: 12px;
+    border-radius: 9999px;
+    display: flex;
+    align-items: center;
+    cursor: pointer;
+    margin-bottom: 12px;
+}
+
+.user-menu:hover {
+    background-color: var(--bg-tertiary);
+}
+
+.user-avatar {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: var(--accent-blue);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 14px;
+    margin-right: 12px;
+}
+
+.user-avatar-img {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    object-fit: cover;
+    margin-right: 12px;
+}
+
+.user-info {
+    flex: 1;
+}
+
+.user-name {
+    font-weight: 700;
+    font-size: 15px;
+}
+
+.user-handle {
+    color: var(--text-secondary);
+    font-size: 15px;
+}
+
+/* Main Content */
+.main-content {
+    flex: 1;
+    max-width: 600px;
+    border-left: 1px solid var(--border-color);
+    border-right: 1px solid var(--border-color);
+    min-height: 100vh;
+}
+
+.main-header {
+    position: sticky;
+    top: 0;
+    background-color: rgba(0, 0, 0, 0.65);
+    backdrop-filter: blur(12px);
+    padding: 0 16px;
+    border-bottom: 1px solid var(--border-color);
+    z-index: 100;
+}
+
+.header-title {
+    font-size: 20px;
+    font-weight: 700;
+    padding: 16px 0;
+}
+
+.header-tabs {
+    display: flex;
+}
+
+.header-tab {
+    flex: 1;
+    text-align: center;
+    padding: 16px 0;
+    cursor: pointer;
+    position: relative;
+    color: var(--text-secondary);
+    font-weight: 500;
+    transition: background-color 0.2s;
+}
+
+.header-tab:hover {
+    background-color: var(--bg-hover);
+}
+
+.header-tab.active {
+    color: var(--text-primary);
+    font-weight: 700;
+}
+
+.header-tab.active::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 56px;
+    height: 4px;
+    background-color: var(--accent-blue);
+    border-radius: 2px;
+}
+
+/* Post Composer */
+.post-composer {
+    display: flex;
+    padding: 16px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.post-composer .user-avatar {
+    margin-right: 12px;
+    flex-shrink: 0;
+}
+
+.composer-input {
+    flex: 1;
+}
+
+.composer-input textarea {
+    width: 100%;
+    background: none;
+    border: none;
+    color: var(--text-primary);
+    font-size: 20px;
+    resize: none;
+    outline: none;
+    font-family: var(--font-family);
+}
+
+.composer-input textarea::placeholder {
+    color: var(--text-secondary);
+}
+
+.composer-actions {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-top: 12px;
+    padding-top: 12px;
+    border-top: 1px solid var(--border-color);
+}
+
+.composer-icons {
+    display: flex;
+    gap: 4px;
+}
+
+.composer-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.composer-icon:hover {
+    background-color: rgba(29, 155, 240, 0.1);
+}
+
+.composer-icon svg {
+    width: 20px;
+    height: 20px;
+    fill: var(--accent-blue);
+}
+
+.composer-submit {
+    background-color: var(--accent-blue);
+    color: white;
+    border: none;
+    border-radius: 9999px;
+    padding: 8px 16px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    opacity: 0.5;
+}
+
+/* Feed Posts */
+.post {
+    display: flex;
+    padding: 16px;
+    border-bottom: 1px solid var(--border-color);
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.post:hover {
+    background-color: var(--bg-hover);
+}
+
+.post .user-avatar {
+    flex-shrink: 0;
+}
+
+.post-content {
+    flex: 1;
+    margin-left: 12px;
+}
+
+.post-header {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+}
+
+.post-author {
+    font-weight: 700;
+    font-size: 15px;
+}
+
+.post-handle {
+    color: var(--text-secondary);
+    font-size: 15px;
+}
+
+.post-time {
+    color: var(--text-secondary);
+    font-size: 15px;
+}
+
+.post-text {
+    margin-top: 4px;
+    font-size: 15px;
+    line-height: 1.4;
+}
+
+.post-actions {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 12px;
+    max-width: 425px;
+}
+
+.post-action {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--text-secondary);
+    cursor: pointer;
+    padding: 8px;
+    margin: -8px;
+    border-radius: 9999px;
+    transition: all 0.2s;
+}
+
+.post-action svg {
+    width: 18px;
+    height: 18px;
+    fill: currentColor;
+}
+
+.post-action span {
+    font-size: 13px;
+}
+
+.post-action.reply:hover {
+    color: var(--accent-blue);
+    background-color: rgba(29, 155, 240, 0.1);
+}
+
+.post-action.retweet:hover {
+    color: var(--accent-green);
+    background-color: rgba(0, 186, 124, 0.1);
+}
+
+.post-action.like:hover {
+    color: var(--accent-pink);
+    background-color: rgba(249, 24, 128, 0.1);
+}
+
+.post-action.like.liked {
+    color: var(--accent-pink);
+}
+
+.post-action.views:hover {
+    color: var(--accent-blue);
+    background-color: rgba(29, 155, 240, 0.1);
+}
+
+/* Right Sidebar */
+.sidebar-right {
+    width: 350px;
+    padding: 0 24px;
+    height: 100vh;
+    position: sticky;
+    top: 0;
+    overflow-y: auto;
+}
+
+.search-box {
+    position: sticky;
+    top: 0;
+    background-color: var(--bg-primary);
+    padding: 12px 0;
+    z-index: 10;
+}
+
+.search-input {
+    background-color: var(--bg-secondary);
+    border: 1px solid transparent;
+    border-radius: 9999px;
+    padding: 12px 16px 12px 48px;
+    width: 100%;
+    color: var(--text-primary);
+    font-size: 15px;
+    outline: none;
+    transition: all 0.2s;
+}
+
+.search-input:focus {
+    background-color: var(--bg-primary);
+    border-color: var(--accent-blue);
+}
+
+.search-input::placeholder {
+    color: var(--text-secondary);
+}
+
+.search-wrapper {
+    position: relative;
+}
+
+.search-wrapper svg {
+    position: absolute;
+    left: 16px;
+    top: 50%;
+    transform: translateY(-50%);
+    width: 18px;
+    height: 18px;
+    fill: var(--text-secondary);
+}
+
+/* Sidebar Modules */
+.sidebar-module {
+    background-color: var(--bg-secondary);
+    border-radius: 16px;
+    margin-bottom: 16px;
+    overflow: hidden;
+}
+
+.module-header {
+    padding: 12px 16px;
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.module-item {
+    padding: 12px 16px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.module-item:hover {
+    background-color: var(--bg-tertiary);
+}
+
+.trend-category {
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.trend-name {
+    font-weight: 700;
+    font-size: 15px;
+    margin: 4px 0;
+}
+
+.trend-posts {
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.show-more {
+    padding: 16px;
+    color: var(--accent-blue);
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.show-more:hover {
+    background-color: var(--bg-tertiary);
+}
+
+/* Grouk Specific Styles */
+.grouk-card {
+    padding: 16px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.grouk-card:last-child {
+    border-bottom: none;
+}
+
+.grouk-topic {
+    font-weight: 700;
+    font-size: 15px;
+    margin-bottom: 4px;
+}
+
+.grouk-based-on {
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+}
+
+.grouk-description {
+    font-size: 14px;
+    color: var(--text-primary);
+    margin-bottom: 12px;
+    line-height: 1.4;
+}
+
+.grouk-tags {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+}
+
+.grouk-tag {
+    font-size: 13px;
+    color: var(--accent-blue);
+}
+
+.grouk-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.grouk-btn {
+    padding: 8px 16px;
+    border-radius: 9999px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: none;
+}
+
+.grouk-btn.preview {
+    background-color: transparent;
+    border: 1px solid var(--border-light);
+    color: var(--text-primary);
+}
+
+.grouk-btn.preview:hover {
+    background-color: var(--bg-tertiary);
+}
+
+.grouk-btn.create {
+    background-color: var(--accent-blue);
+    color: white;
+}
+
+.grouk-btn.create:hover {
+    background-color: var(--accent-blue-hover);
+}
+
+/* Existing Grouks */
+.existing-grouk {
+    display: flex;
+    align-items: center;
+    padding: 12px 16px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.existing-grouk:hover {
+    background-color: var(--bg-tertiary);
+}
+
+.grouk-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--accent-blue), var(--accent-green));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin-right: 12px;
+    font-size: 20px;
+}
+
+.grouk-info {
+    flex: 1;
+}
+
+.grouk-name {
+    font-weight: 700;
+    font-size: 15px;
+}
+
+.grouk-meta {
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.grouk-unread {
+    background-color: var(--accent-blue);
+    color: white;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 9999px;
+}
+
+/* Modal */
+.modal-overlay {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background-color: var(--bg-modal);
+    display: flex;
+    align-items: flex-start;
+    justify-content: center;
+    padding-top: 5vh;
+    z-index: 1000;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.2s, visibility 0.2s;
+}
+
+.modal-overlay.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal {
+    background-color: var(--bg-primary);
+    border-radius: 16px;
+    width: 100%;
+    max-width: 600px;
+    max-height: 90vh;
+    overflow-y: auto;
+    transform: scale(0.95);
+    transition: transform 0.2s;
+}
+
+.modal-overlay.active .modal {
+    transform: scale(1);
+}
+
+.modal-header {
+    display: flex;
+    align-items: center;
+    padding: 0 16px;
+    height: 53px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.modal-close {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    margin-right: 24px;
+}
+
+.modal-close:hover {
+    background-color: var(--bg-tertiary);
+}
+
+.modal-close svg {
+    width: 20px;
+    height: 20px;
+    fill: var(--text-primary);
+}
+
+.modal-title {
+    font-size: 20px;
+    font-weight: 700;
+}
+
+.modal-body {
+    padding: 24px;
+}
+
+.form-group {
+    margin-bottom: 24px;
+}
+
+.form-label {
+    display: block;
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    color: var(--text-primary);
+}
+
+.form-input {
+    width: 100%;
+    background-color: var(--bg-primary);
+    border: 1px solid var(--border-light);
+    border-radius: 4px;
+    padding: 16px;
+    color: var(--text-primary);
+    font-size: 17px;
+    font-family: var(--font-family);
+    outline: none;
+    transition: border-color 0.2s;
+}
+
+.form-input:focus {
+    border-color: var(--accent-blue);
+}
+
+.form-input::placeholder {
+    color: var(--text-secondary);
+}
+
+textarea.form-input {
+    resize: vertical;
+    min-height: 100px;
+}
+
+.form-hint {
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-top: 8px;
+}
+
+.toggle-group {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 16px 0;
+    border-top: 1px solid var(--border-color);
+    border-bottom: 1px solid var(--border-color);
+}
+
+.toggle-label {
+    display: flex;
+    flex-direction: column;
+}
+
+.toggle-title {
+    font-weight: 700;
+    font-size: 15px;
+}
+
+.toggle-description {
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.toggle {
+    width: 48px;
+    height: 28px;
+    background-color: var(--text-secondary);
+    border-radius: 9999px;
+    position: relative;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.toggle.active {
+    background-color: var(--accent-blue);
+}
+
+.toggle::after {
+    content: '';
+    position: absolute;
+    width: 24px;
+    height: 24px;
+    background-color: white;
+    border-radius: 50%;
+    top: 2px;
+    left: 2px;
+    transition: transform 0.2s;
+}
+
+.toggle.active::after {
+    transform: translateX(20px);
+}
+
+.modal-footer {
+    padding: 16px 24px 24px;
+}
+
+.submit-btn {
+    width: 100%;
+    background-color: var(--accent-blue);
+    color: white;
+    border: none;
+    border-radius: 9999px;
+    padding: 16px;
+    font-size: 17px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.submit-btn:hover {
+    background-color: var(--accent-blue-hover);
+}
+
+/* Preview Tooltip */
+.preview-tooltip {
+    position: absolute;
+    background-color: var(--bg-primary);
+    border: 1px solid var(--border-color);
+    border-radius: 16px;
+    padding: 16px;
+    width: 300px;
+    box-shadow: 0 0 15px rgba(255, 255, 255, 0.1);
+    z-index: 500;
+    opacity: 0;
+    visibility: hidden;
+    transition: opacity 0.2s, visibility 0.2s;
+}
+
+.preview-tooltip.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.preview-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    margin-bottom: 12px;
+}
+
+.preview-title {
+    font-weight: 700;
+    font-size: 17px;
+}
+
+.preview-estimate {
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.preview-body {
+    font-size: 14px;
+    color: var(--text-primary);
+    line-height: 1.4;
+    margin-bottom: 12px;
+}
+
+.preview-related {
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.preview-related span {
+    color: var(--accent-blue);
+}
+
+/* Grouk Page Styles */
+.grouk-page {
+    display: flex;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.grouk-header {
+    padding: 16px;
+    border-bottom: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+}
+
+.back-btn {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    margin-right: 24px;
+}
+
+.back-btn:hover {
+    background-color: var(--bg-tertiary);
+}
+
+.back-btn svg {
+    width: 20px;
+    height: 20px;
+    fill: var(--text-primary);
+}
+
+.grouk-header-info h1 {
+    font-size: 20px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.badge {
+    font-size: 12px;
+    font-weight: 500;
+    padding: 2px 8px;
+    border-radius: 4px;
+    background-color: var(--accent-green);
+    color: white;
+}
+
+.badge.private {
+    background-color: var(--accent-gold);
+    color: black;
+}
+
+.grouk-header-info p {
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+/* Chat Interface */
+.chat-container {
+    flex: 1;
+    border-right: 1px solid var(--border-color);
+    display: flex;
+    flex-direction: column;
+    height: 100vh;
+}
+
+.chat-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px;
+}
+
+.message {
+    display: flex;
+    margin-bottom: 16px;
+}
+
+.message .user-avatar {
+    flex-shrink: 0;
+    width: 40px;
+    height: 40px;
+}
+
+.message-content {
+    margin-left: 12px;
+    flex: 1;
+}
+
+.message-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 4px;
+}
+
+.message-author {
+    font-weight: 700;
+    font-size: 15px;
+}
+
+.message-handle {
+    color: var(--text-secondary);
+    font-size: 15px;
+}
+
+.message-time {
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+.message-text {
+    font-size: 15px;
+    line-height: 1.4;
+    background-color: var(--bg-secondary);
+    padding: 12px 16px;
+    border-radius: 0 16px 16px 16px;
+    display: inline-block;
+    max-width: 80%;
+}
+
+.message-actions {
+    margin-top: 8px;
+    display: flex;
+    gap: 16px;
+}
+
+.message-action {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    color: var(--text-secondary);
+    font-size: 13px;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.message-action:hover {
+    color: var(--accent-pink);
+}
+
+.message-action.liked {
+    color: var(--accent-pink);
+}
+
+.message-action svg {
+    width: 16px;
+    height: 16px;
+    fill: currentColor;
+}
+
+/* Chat Input */
+.chat-input-container {
+    padding: 12px 16px;
+    border-top: 1px solid var(--border-color);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.chat-input {
+    flex: 1;
+    background-color: var(--bg-secondary);
+    border: 1px solid transparent;
+    border-radius: 9999px;
+    padding: 12px 20px;
+    color: var(--text-primary);
+    font-size: 15px;
+    outline: none;
+    font-family: var(--font-family);
+}
+
+.chat-input:focus {
+    border-color: var(--accent-blue);
+}
+
+.chat-input::placeholder {
+    color: var(--text-secondary);
+}
+
+.chat-send {
+    width: 34px;
+    height: 34px;
+    border-radius: 50%;
+    background-color: var(--accent-blue);
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.chat-send:hover {
+    background-color: var(--accent-blue-hover);
+}
+
+.chat-send svg {
+    width: 18px;
+    height: 18px;
+    fill: white;
+}
+
+/* Grouk Sidebar */
+.grouk-sidebar {
+    width: 350px;
+    padding: 16px;
+    overflow-y: auto;
+    height: 100vh;
+}
+
+.grouk-sidebar-section {
+    margin-bottom: 24px;
+}
+
+.grouk-sidebar-section h3 {
+    font-size: 15px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: var(--text-secondary);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+}
+
+.member-item {
+    display: flex;
+    align-items: center;
+    padding: 8px 0;
+}
+
+.member-item .user-avatar {
+    width: 36px;
+    height: 36px;
+    font-size: 12px;
+}
+
+.member-info {
+    flex: 1;
+    margin-left: 12px;
+}
+
+.member-name {
+    font-weight: 700;
+    font-size: 14px;
+}
+
+.member-handle {
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.member-role {
+    font-size: 12px;
+    color: var(--accent-blue);
+    padding: 2px 8px;
+    background-color: rgba(29, 155, 240, 0.1);
+    border-radius: 4px;
+}
+
+.event-card {
+    background-color: var(--bg-secondary);
+    border-radius: 12px;
+    padding: 12px;
+    margin-bottom: 8px;
+}
+
+.event-title {
+    font-weight: 700;
+    font-size: 14px;
+    margin-bottom: 4px;
+}
+
+.event-date {
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.event-location {
+    font-size: 13px;
+    color: var(--accent-blue);
+}
+
+.rule-item {
+    display: flex;
+    align-items: flex-start;
+    padding: 8px 0;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.rule-item:last-child {
+    border-bottom: none;
+}
+
+.rule-number {
+    width: 24px;
+    height: 24px;
+    border-radius: 50%;
+    background-color: var(--bg-tertiary);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    margin-right: 12px;
+    flex-shrink: 0;
+}
+
+.rule-text {
+    font-size: 14px;
+    line-height: 1.4;
+}
+
+/* Utility Classes */
+.divider {
+    height: 1px;
+    background-color: var(--border-color);
+    margin: 8px 0;
+}
+
+/* Scrollbar Styling */
+::-webkit-scrollbar {
+    width: 16px;
+}
+
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+    background-color: var(--border-color);
+    border-radius: 8px;
+    border: 4px solid var(--bg-primary);
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background-color: var(--text-secondary);
+}
+
+/* Sparkle Icon Animation */
+.sparkle {
+    display: inline-block;
+    animation: sparkle 1.5s ease-in-out infinite;
+}
+
+@keyframes sparkle {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.5; }
+}
+
+/* ========================================
+   Grouks Page Styles
+   ======================================== */
+
+.grouks-page .main-header {
+    padding-bottom: 0;
+}
+
+.grouks-section {
+    padding: 16px;
+}
+
+.grouks-list {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+}
+
+.grouk-card {
+    background-color: var(--bg-secondary);
+    border-radius: 16px;
+    padding: 16px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    border: 1px solid transparent;
+}
+
+.grouk-card:hover {
+    background-color: var(--bg-tertiary);
+    border-color: var(--border-color);
+}
+
+.grouk-card-header {
+    display: flex;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.grouk-card-header .grouk-avatar {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, var(--accent-blue), var(--accent-green));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    font-weight: 700;
+    color: white;
+    margin-right: 12px;
+}
+
+.grouk-card-header .grouk-info {
+    flex: 1;
+}
+
+.grouk-card-header .grouk-name {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 2px;
+}
+
+.grouk-card-header .grouk-members {
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.grouk-badge {
+    font-size: 12px;
+    font-weight: 600;
+    padding: 4px 10px;
+    border-radius: 9999px;
+}
+
+.grouk-badge.owner {
+    background-color: rgba(29, 155, 240, 0.15);
+    color: var(--accent-blue);
+}
+
+.grouk-badge.member {
+    background-color: var(--bg-tertiary);
+    color: var(--text-secondary);
+}
+
+.grouk-card .grouk-description {
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.4;
+    margin-bottom: 12px;
+}
+
+.grouk-stats {
+    display: flex;
+    gap: 16px;
+}
+
+.grouk-stat {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.grouk-stat svg {
+    fill: var(--accent-blue);
+}
+
+.create-grouk-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 16px;
+    margin-top: 16px;
+    background-color: var(--accent-blue);
+    color: white;
+    border: none;
+    border-radius: 9999px;
+    font-size: 16px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.create-grouk-btn:hover {
+    background-color: var(--accent-blue-hover);
+}
+
+.create-grouk-btn svg {
+    fill: white;
+}
+
+/* Discover Section */
+.discover-header {
+    margin-bottom: 20px;
+}
+
+.discover-header h2 {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.discover-header p {
+    font-size: 14px;
+    color: var(--text-secondary);
+}
+
+.discover-card .grouk-card-header {
+    margin-bottom: 8px;
+}
+
+.join-btn {
+    background-color: var(--text-primary);
+    color: var(--bg-primary);
+    border: none;
+    border-radius: 9999px;
+    padding: 8px 16px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.join-btn:hover {
+    background-color: var(--text-secondary);
+}
+
+.join-btn.joined {
+    background-color: transparent;
+    color: var(--accent-green);
+    border: 1px solid var(--accent-green);
+}
+
+/* Grouk Stats Grid */
+.stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    padding: 12px 16px;
+}
+
+.stat-item {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    padding: 12px;
+    background-color: var(--bg-tertiary);
+    border-radius: 12px;
+}
+
+.stat-number {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--accent-blue);
+}
+
+.stat-label {
+    font-size: 12px;
+    color: var(--text-secondary);
+    text-align: center;
+}
+
+/* Trending Grouks */
+.trending-grouks {
+    padding: 0 16px 16px;
+}
+
+.trending-grouk-item {
+    display: flex;
+    align-items: center;
+    padding: 12px 0;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.trending-grouk-item:last-child {
+    border-bottom: none;
+}
+
+.trending-rank {
+    width: 24px;
+    height: 24px;
+    background-color: var(--bg-tertiary);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 700;
+    margin-right: 12px;
+}
+
+.trending-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.trending-name {
+    font-weight: 700;
+    font-size: 14px;
+}
+
+.trending-growth {
+    font-size: 12px;
+    color: var(--accent-green);
+}
+
+/* Grok CTA */
+.grok-suggestion {
+    background: linear-gradient(135deg, rgba(29, 155, 240, 0.1), rgba(0, 186, 124, 0.1));
+}
+
+.grok-cta {
+    padding: 20px 16px;
+    text-align: center;
+}
+
+.grok-cta svg {
+    fill: var(--accent-blue);
+    margin-bottom: 12px;
+}
+
+.grok-cta h3 {
+    font-size: 18px;
+    font-weight: 700;
+    margin-bottom: 8px;
+}
+
+.grok-cta p {
+    font-size: 14px;
+    color: var(--text-secondary);
+    margin-bottom: 16px;
+}
+
+.grok-cta-btn {
+    background-color: var(--accent-blue);
+    color: white;
+    border: none;
+    border-radius: 9999px;
+    padding: 10px 20px;
+    font-size: 14px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.grok-cta-btn:hover {
+    background-color: var(--accent-blue-hover);
+}
+
+/* Notification Toast */
+.notification {
+    position: fixed;
+    bottom: 24px;
+    left: 50%;
+    transform: translateX(-50%) translateY(100px);
+    background-color: var(--accent-blue);
+    color: white;
+    padding: 12px 24px;
+    border-radius: 8px;
+    font-size: 14px;
+    font-weight: 600;
+    z-index: 2000;
+    opacity: 0;
+    transition: transform 0.3s, opacity 0.3s;
+}
+
+.notification.show {
+    transform: translateX(-50%) translateY(0);
+    opacity: 1;
+}
+
+/* ========================================
+   Grok Chat Modal Styles
+   ======================================== */
+
+.grok-modal {
+    max-width: 500px;
+}
+
+.grok-modal .modal-title {
+    display: flex;
+    align-items: center;
+    font-size: 18px;
+}
+
+.grok-chat-container {
+    display: flex;
+    flex-direction: column;
+    height: 400px;
+}
+
+.grok-messages {
+    flex: 1;
+    overflow-y: auto;
+    padding: 16px;
+}
+
+.grok-message {
+    display: flex;
+    margin-bottom: 16px;
+}
+
+.grok-message.grok-ai .grok-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent-blue), var(--accent-green));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 14px;
+    color: white;
+    flex-shrink: 0;
+    margin-right: 12px;
+}
+
+.grok-message.grok-user {
+    flex-direction: row-reverse;
+}
+
+.grok-message.grok-user .grok-avatar {
+    width: 36px;
+    height: 36px;
+    border-radius: 50%;
+    background-color: var(--accent-blue);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 12px;
+    color: white;
+    flex-shrink: 0;
+    margin-left: 12px;
+}
+
+.grok-bubble {
+    background-color: var(--bg-secondary);
+    padding: 12px 16px;
+    border-radius: 16px;
+    max-width: 80%;
+}
+
+.grok-message.grok-ai .grok-bubble {
+    border-top-left-radius: 4px;
+}
+
+.grok-message.grok-user .grok-bubble {
+    background-color: var(--accent-blue);
+    border-top-right-radius: 4px;
+}
+
+.grok-bubble p {
+    font-size: 14px;
+    line-height: 1.5;
+    margin-bottom: 8px;
+}
+
+.grok-bubble p:last-child {
+    margin-bottom: 0;
+}
+
+.grok-input-container {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px;
+    border-top: 1px solid var(--border-color);
+}
+
+.grok-input {
+    flex: 1;
+    background-color: var(--bg-secondary);
+    border: 1px solid transparent;
+    border-radius: 9999px;
+    padding: 12px 20px;
+    color: var(--text-primary);
+    font-size: 14px;
+    outline: none;
+    font-family: var(--font-family);
+}
+
+.grok-input:focus {
+    border-color: var(--accent-blue);
+}
+
+.grok-input::placeholder {
+    color: var(--text-secondary);
+}
+
+.grok-send {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    background-color: var(--accent-blue);
+    border: none;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.grok-send:hover {
+    background-color: var(--accent-blue-hover);
+}
+
+.grok-send svg {
+    fill: white;
+}
+
+/* Grok Recommendations */
+.grok-recommendation {
+    background-color: var(--bg-tertiary);
+    border-radius: 12px;
+    padding: 12px;
+    margin-top: 12px;
+}
+
+.grok-recommendation-title {
+    font-weight: 700;
+    font-size: 14px;
+    margin-bottom: 4px;
+}
+
+.grok-recommendation-desc {
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+}
+
+.grok-recommendation-btn {
+    background-color: var(--accent-blue);
+    color: white;
+    border: none;
+    border-radius: 9999px;
+    padding: 6px 12px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* ========================================
+   Invite Section Styles
+   ======================================== */
+
+.invite-search-box {
+    margin-bottom: 12px;
+}
+
+.invited-users {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.invited-user {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background-color: var(--bg-secondary);
+    padding: 6px 10px;
+    border-radius: 9999px;
+}
+
+.invited-user span {
+    font-size: 14px;
+    color: var(--text-primary);
+}
+
+.remove-invite {
+    background: none;
+    border: none;
+    color: var(--text-secondary);
+    font-size: 18px;
+    cursor: pointer;
+    padding: 0 4px;
+    line-height: 1;
+    transition: color 0.2s;
+}
+
+.remove-invite:hover {
+    color: var(--accent-pink);
+}
+
+/* Nav item highlights */
+.grouks-nav svg,
+.grok-nav svg {
+    fill: var(--text-primary);
+}
+
+/* ========================================
+   Grouk Page Header Actions
+   ======================================== */
+
+.grouk-header {
+    display: flex;
+    align-items: center;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border-color);
+    gap: 12px;
+}
+
+.grouk-header-info {
+    flex: 1;
+}
+
+.grouk-header-info h1 {
+    font-size: 18px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.grouk-header-info p {
+    font-size: 13px;
+    color: var(--text-secondary);
+    margin-top: 2px;
+}
+
+.grouk-header-actions {
+    display: flex;
+    gap: 8px;
+}
+
+.grouk-action-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background-color: transparent;
+    border: 1px solid var(--border-light);
+    color: var(--text-primary);
+    padding: 8px 14px;
+    border-radius: 9999px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.grouk-action-btn:hover {
+    background-color: var(--bg-tertiary);
+}
+
+.grouk-action-btn svg {
+    fill: var(--text-primary);
+}
+
+.grouk-action-btn.grok-btn {
+    background-color: var(--accent-blue);
+    border-color: var(--accent-blue);
+    color: white;
+}
+
+.grouk-action-btn.grok-btn svg {
+    fill: white;
+}
+
+.grouk-action-btn.grok-btn:hover {
+    background-color: var(--accent-blue-hover);
+}
+
+/* Grok Quick Actions */
+.grok-quick-actions {
+    display: flex;
+    gap: 8px;
+    padding: 12px 16px;
+    border-bottom: 1px solid var(--border-color);
+}
+
+.grok-quick-btn {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background-color: var(--bg-secondary);
+    border: none;
+    color: var(--text-primary);
+    padding: 10px 16px;
+    border-radius: 9999px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.grok-quick-btn:hover {
+    background-color: var(--bg-tertiary);
+}
+
+.grok-quick-btn svg {
+    fill: var(--accent-blue);
+}
+
+/* Event Attendees */
+.event-attendees {
+    font-size: 12px;
+    color: var(--accent-green);
+    margin-top: 4px;
+}
+
+/* My Message highlight */
+.message.my-message .message-text {
+    background-color: rgba(29, 155, 240, 0.1);
+    border-left: 3px solid var(--accent-blue);
+    padding-left: 12px;
+}
+
+/* ========================================
+   Event Signup & Calendar Styles
+   ======================================== */
+
+.event-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.event-signup-btn,
+.event-calendar-btn {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 6px 12px;
+    border-radius: 9999px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.event-signup-btn {
+    background-color: var(--accent-blue);
+    color: white;
+    border: none;
+}
+
+.event-signup-btn:hover {
+    background-color: var(--accent-blue-hover);
+}
+
+.event-signup-btn svg {
+    fill: white;
+}
+
+.event-signup-btn.signed-up {
+    background-color: var(--accent-green);
+}
+
+.event-calendar-btn {
+    background-color: transparent;
+    color: var(--text-primary);
+    border: 1px solid var(--border-light);
+}
+
+.event-calendar-btn:hover {
+    background-color: var(--bg-tertiary);
+}
+
+.event-calendar-btn svg {
+    fill: var(--text-primary);
+}
+
+/* Calendar Options Modal */
+.calendar-options {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.calendar-option {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    width: 100%;
+    padding: 14px 16px;
+    background-color: var(--bg-secondary);
+    border: 1px solid transparent;
+    border-radius: 12px;
+    color: var(--text-primary);
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    text-align: left;
+}
+
+.calendar-option:hover {
+    background-color: var(--bg-tertiary);
+    border-color: var(--border-color);
+}
+
+.calendar-option span {
+    flex: 1;
+}
+
+.calendar-option small {
+    display: block;
+    margin-top: 2px;
+}
+
+/* ========================================
+   Explore Map Styles
+   ======================================== */
+
+.explore-header {
+    margin-bottom: 16px;
+}
+
+.explore-header h2 {
+    font-size: 20px;
+    font-weight: 700;
+    margin-bottom: 4px;
+}
+
+.explore-header p {
+    font-size: 14px;
+    color: var(--text-secondary);
+}
+
+.events-map {
+    width: 100%;
+    height: 350px;
+    border-radius: 16px;
+    overflow: hidden;
+    margin-bottom: 16px;
+    background-color: var(--bg-secondary);
+}
+
+/* Custom map markers */
+.event-marker .marker-pin {
+    width: 24px;
+    height: 24px;
+    background-color: var(--accent-blue);
+    border-radius: 50% 50% 50% 0;
+    transform: rotate(-45deg);
+    position: relative;
+    border: 3px solid white;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+.event-marker .marker-pin::after {
+    content: '';
+    width: 8px;
+    height: 8px;
+    background-color: white;
+    border-radius: 50%;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+.user-marker .user-pin {
+    width: 16px;
+    height: 16px;
+    background-color: var(--accent-green);
+    border-radius: 50%;
+    border: 3px solid white;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.4);
+}
+
+/* Map popup styling */
+.leaflet-popup-content-wrapper {
+    background-color: var(--bg-primary);
+    border-radius: 12px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+}
+
+.leaflet-popup-content {
+    margin: 12px 14px;
+    color: var(--text-primary);
+}
+
+.leaflet-popup-tip {
+    background-color: var(--bg-primary);
+}
+
+.map-popup strong {
+    font-size: 14px;
+    color: var(--text-primary);
+}
+
+.popup-date {
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+.popup-location {
+    font-size: 12px;
+    color: var(--accent-blue);
+}
+
+.popup-grouk {
+    font-size: 11px;
+    color: var(--accent-green);
+}
+
+/* Map events list */
+.map-events-list {
+    background-color: var(--bg-secondary);
+    border-radius: 16px;
+    padding: 16px;
+}
+
+.map-events-list h3 {
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 12px;
+    color: var(--text-primary);
+}
+
+.map-event-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 12px;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+    margin-bottom: 8px;
+}
+
+.map-event-card:last-child {
+    margin-bottom: 0;
+}
+
+.map-event-card:hover {
+    background-color: var(--bg-tertiary);
+}
+
+.map-event-icon {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background: linear-gradient(135deg, var(--accent-blue), var(--accent-green));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+.map-event-icon svg {
+    fill: white;
+}
+
+.map-event-info {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+}
+
+.map-event-title {
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--text-primary);
+    margin-bottom: 2px;
+}
+
+.map-event-date {
+    font-size: 12px;
+    color: var(--text-secondary);
+}
+
+.map-event-location {
+    font-size: 12px;
+    color: var(--accent-blue);
+}
+
+.map-event-grouk {
+    font-size: 11px;
+    color: var(--accent-green);
+    margin-top: 4px;
+}
+
+/* Leaflet controls dark theme */
+.leaflet-control-zoom a {
+    background-color: var(--bg-secondary) !important;
+    color: var(--text-primary) !important;
+    border: 1px solid var(--border-color) !important;
+}
+
+.leaflet-control-zoom a:hover {
+    background-color: var(--bg-tertiary) !important;
+}
+
+.leaflet-control-attribution {
+    background-color: rgba(0, 0, 0, 0.7) !important;
+    color: var(--text-secondary) !important;
+}
+
+.leaflet-control-attribution a {
+    color: var(--accent-blue) !important;
+}
+
+/* ========================================
+   Time Voting Styles
+   ======================================== */
+
+.event-badge-voting {
+    display: inline-block;
+    background-color: var(--accent-gold);
+    color: black;
+    font-size: 10px;
+    font-weight: 700;
+    padding: 2px 8px;
+    border-radius: 4px;
+    margin-bottom: 8px;
+    text-transform: uppercase;
+}
+
+.time-voting {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    margin: 10px 0;
+}
+
+.time-option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 10px;
+    background-color: var(--bg-tertiary);
+    border-radius: 8px;
+    cursor: pointer;
+    position: relative;
+    overflow: hidden;
+    transition: all 0.2s;
+}
+
+.time-option:hover {
+    background-color: rgba(29, 155, 240, 0.1);
+}
+
+.time-option.voted {
+    background-color: rgba(29, 155, 240, 0.15);
+    border: 1px solid var(--accent-blue);
+}
+
+.time-option .vote-bar {
+    position: absolute;
+    left: 0;
+    top: 0;
+    height: 100%;
+    background-color: rgba(29, 155, 240, 0.15);
+    z-index: 0;
+    transition: width 0.3s;
+}
+
+.time-date {
+    font-size: 12px;
+    font-weight: 600;
+    color: var(--text-primary);
+    z-index: 1;
+    min-width: 70px;
+}
+
+.time-slot {
+    font-size: 12px;
+    color: var(--text-secondary);
+    z-index: 1;
+    flex: 1;
+}
+
+.vote-count {
+    font-size: 11px;
+    color: var(--accent-blue);
+    font-weight: 600;
+    z-index: 1;
+}
+
+.vote-check {
+    fill: var(--accent-blue);
+    z-index: 1;
+}
+
+/* Time Mode Toggle */
+.time-mode-toggle {
+    display: flex;
+    gap: 8px;
+}
+
+.time-mode-btn {
+    flex: 1;
+    padding: 10px 12px;
+    background-color: var(--bg-secondary);
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    color: var(--text-secondary);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.time-mode-btn:hover {
+    background-color: var(--bg-tertiary);
+}
+
+.time-mode-btn.active {
+    background-color: rgba(29, 155, 240, 0.15);
+    border-color: var(--accent-blue);
+    color: var(--accent-blue);
+}
+
+.time-options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-bottom: 12px;
+}
+
+.time-option-input {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+}
+
+.time-option-input .form-input {
+    flex: 1;
+}
+
+.remove-time-btn {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background-color: var(--bg-tertiary);
+    border: none;
+    color: var(--text-secondary);
+    font-size: 18px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.2s;
+}
+
+.remove-time-btn:hover {
+    background-color: rgba(249, 24, 128, 0.15);
+    color: var(--accent-pink);
+}
+
+.add-time-option-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+    padding: 10px;
+    background-color: transparent;
+    border: 1px dashed var(--border-light);
+    border-radius: 8px;
+    color: var(--accent-blue);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.add-time-option-btn:hover {
+    background-color: rgba(29, 155, 240, 0.1);
+    border-color: var(--accent-blue);
+}
+
+.add-time-option-btn svg {
+    fill: var(--accent-blue);
+}
+
+/* ========================================
+   Split Bill Styles
+   ======================================== */
+
+.split-participants {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    max-height: 200px;
+    overflow-y: auto;
+}
+
+.participant-checkbox {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    background-color: var(--bg-secondary);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.participant-checkbox:hover {
+    background-color: var(--bg-tertiary);
+}
+
+.participant-checkbox.checked {
+    background-color: rgba(29, 155, 240, 0.15);
+    border: 1px solid var(--accent-blue);
+}
+
+.participant-checkbox input[type="checkbox"] {
+    display: none;
+}
+
+.participant-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    object-fit: cover;
+}
+
+.participant-avatar-initials {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background-color: var(--accent-blue);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 700;
+    color: white;
+}
+
+.participant-checkbox span {
+    font-size: 14px;
+    font-weight: 500;
+    color: var(--text-primary);
+}
+
+.split-result {
+    background-color: var(--bg-secondary);
+    border-radius: 12px;
+    padding: 16px;
+    margin-top: 16px;
+}
+
+.split-summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.split-label {
+    font-size: 14px;
+    color: var(--text-secondary);
+}
+
+.split-amount {
+    font-size: 24px;
+    font-weight: 700;
+    color: var(--accent-green);
+}
+
+/* Bill Split Card in Chat */
+.bill-split-card {
+    background-color: var(--bg-secondary);
+    border-radius: 12px;
+    padding: 14px;
+    margin-top: 8px;
+    border: 1px solid var(--border-color);
+}
+
+.bill-split-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 8px;
+    color: var(--accent-green);
+    font-weight: 600;
+    font-size: 13px;
+}
+
+.bill-split-header svg {
+    fill: var(--accent-green);
+}
+
+.bill-split-title {
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+}
+
+.bill-split-details {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    font-size: 13px;
+    color: var(--text-secondary);
+}
+
+.bill-split-details strong {
+    color: var(--text-primary);
+}
+
+/* ========================================
+   Files/Documents Styles
+   ======================================== */
+
+.files-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.file-item {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 10px;
+    background-color: var(--bg-tertiary);
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.file-item:hover {
+    background-color: rgba(29, 155, 240, 0.1);
+}
+
+.file-icon {
+    width: 36px;
+    height: 36px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.file-icon.pdf {
+    background-color: rgba(239, 68, 68, 0.15);
+}
+
+.file-icon.pdf svg {
+    fill: #ef4444;
+}
+
+.file-icon.doc {
+    background-color: rgba(59, 130, 246, 0.15);
+}
+
+.file-icon.doc svg {
+    fill: #3b82f6;
+}
+
+.file-icon.photo {
+    background-color: rgba(34, 197, 94, 0.15);
+}
+
+.file-icon.photo svg {
+    fill: #22c55e;
+}
+
+.file-info {
+    display: flex;
+    flex-direction: column;
+    flex: 1;
+    min-width: 0;
+}
+
+.file-name {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-primary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.file-meta {
+    font-size: 11px;
+    color: var(--text-secondary);
+}
+
+.upload-file-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    width: 100%;
+    padding: 10px;
+    margin-top: 4px;
+    background-color: transparent;
+    border: 1px dashed var(--border-light);
+    border-radius: 8px;
+    color: var(--accent-blue);
+    font-size: 13px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.upload-file-btn:hover {
+    background-color: rgba(29, 155, 240, 0.1);
+    border-color: var(--accent-blue);
+}
+
+.upload-file-btn svg {
+    fill: var(--accent-blue);
+}
+
+/* Upload Dropzone */
+.upload-dropzone {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+    border: 2px dashed var(--border-light);
+    border-radius: 12px;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.upload-dropzone:hover {
+    border-color: var(--accent-blue);
+    background-color: rgba(29, 155, 240, 0.05);
+}
+
+.selected-file-info {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    padding: 12px;
+    background-color: var(--bg-secondary);
+    border-radius: 8px;
+}
+
+.selected-file-info span {
+    font-size: 14px;
+    color: var(--text-primary);
+}
+
+/* ========================================
+   Grok Icebreaker Styles
+   ======================================== */
+
+.grok-icebreaker-section {
+    background: linear-gradient(135deg, rgba(29, 155, 240, 0.05), rgba(0, 186, 124, 0.05));
+    border-radius: 12px;
+    padding: 12px;
+    margin-bottom: 16px;
+}
+
+.grok-icebreaker-section h3 {
+    margin-bottom: 10px;
+}
+
+.icebreaker-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 8px 0;
+}
+
+.toggle-info {
+    display: flex;
+    flex-direction: column;
+}
+
+.toggle-info .toggle-title {
+    font-size: 13px;
+    font-weight: 600;
+    color: var(--text-primary);
+}
+
+.toggle-info .toggle-desc {
+    font-size: 11px;
+    color: var(--text-secondary);
+}
+
+.grok-suggestion-preview {
+    display: flex;
+    gap: 10px;
+    padding: 12px;
+    background-color: var(--bg-secondary);
+    border-radius: 10px;
+    margin-top: 10px;
+    border: 1px solid var(--border-color);
+}
+
+.grok-mini-avatar {
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: linear-gradient(135deg, var(--accent-blue), var(--accent-green));
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 700;
+    font-size: 12px;
+    color: white;
+    flex-shrink: 0;
+}
+
+.suggestion-content {
+    flex: 1;
+}
+
+.suggestion-content p {
+    font-size: 12px;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+    line-height: 1.4;
+}
+
+.suggestion-content p:first-child {
+    margin-bottom: 4px;
+}
+
+.suggestion-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 10px;
+}
+
+.suggestion-btn {
+    padding: 6px 12px;
+    border-radius: 9999px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+    border: none;
+}
+
+.suggestion-btn.accept {
+    background-color: var(--accent-blue);
+    color: white;
+}
+
+.suggestion-btn.accept:hover {
+    background-color: var(--accent-blue-hover);
+}
+
+.suggestion-btn.dismiss {
+    background-color: var(--bg-tertiary);
+    color: var(--text-secondary);
+}
+
+.suggestion-btn.dismiss:hover {
+    background-color: var(--border-color);
+}
+
+/* ========================================
+   Send Meme Button & Meme Card
+   ======================================== */
+
+.send-meme-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 8px 16px;
+    background-color: var(--accent-blue);
+    color: white;
+    border: none;
+    border-radius: 9999px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+    margin-top: 12px;
+}
+
+.send-meme-btn:hover {
+    background-color: var(--accent-blue-hover);
+}
+
+.send-meme-btn svg {
+    fill: white;
+}
+
+.meme-card {
+    background-color: var(--bg-secondary);
+    border-radius: 12px;
+    padding: 12px;
+    margin-top: 8px;
+    border: 1px solid var(--border-color);
+}
+
+.meme-header {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 11px;
+    color: var(--accent-blue);
+    margin-bottom: 10px;
+}
+
+.meme-header svg {
+    fill: var(--accent-blue);
+}
+
+.meme-content {
+    background: linear-gradient(135deg, #1a1a1a, #2a2a2a);
+    border-radius: 10px;
+    padding: 16px;
+    text-align: center;
+}
+
+/* ========================================
+   Event Details Modal Styles
+   ======================================== */
+
+.map-event-card {
+    position: relative;
+    padding-right: 32px;
+}
+
+.map-event-arrow {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    fill: var(--text-secondary);
+    opacity: 0;
+    transition: opacity 0.2s;
+}
+
+.map-event-card:hover .map-event-arrow {
+    opacity: 1;
+}
+
+.popup-details-btn {
+    display: block;
+    width: 100%;
+    margin-top: 10px;
+    padding: 6px 12px;
+    background-color: var(--accent-blue);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.popup-details-btn:hover {
+    background-color: var(--accent-blue-hover);
+}
+
+.event-detail-header {
+    margin-bottom: 20px;
+}
+
+.event-detail-badge {
+    display: inline-block;
+    background-color: var(--accent-blue);
+    color: white;
+    font-size: 11px;
+    font-weight: 700;
+    padding: 4px 10px;
+    border-radius: 9999px;
+    margin-bottom: 10px;
+}
+
+.event-detail-title {
+    font-size: 22px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin: 0;
+}
+
+.event-detail-info {
+    background-color: var(--bg-secondary);
+    border-radius: 12px;
+    padding: 16px;
+    margin-bottom: 20px;
+}
+
+.event-detail-row {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    padding: 8px 0;
+}
+
+.event-detail-row:not(:last-child) {
+    border-bottom: 1px solid var(--border-color);
+}
+
+.event-detail-row svg {
+    fill: var(--accent-blue);
+    flex-shrink: 0;
+    margin-top: 2px;
+}
+
+.event-detail-row div {
+    display: flex;
+    flex-direction: column;
+}
+
+.event-detail-row strong {
+    color: var(--text-primary);
+    font-size: 14px;
+}
+
+.event-detail-row span {
+    color: var(--text-secondary);
+    font-size: 13px;
+}
+
+.event-detail-description {
+    margin-bottom: 16px;
+}
+
+.event-detail-description h4,
+.event-detail-hosts h4 {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--text-primary);
+    margin-bottom: 8px;
+}
+
+.event-detail-description p,
+.event-detail-hosts p {
+    font-size: 14px;
+    color: var(--text-secondary);
+    line-height: 1.5;
+}
+
+.event-detail-hosts {
+    margin-bottom: 20px;
+}
+
+.event-detail-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.event-signup-large-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    width: 100%;
+    padding: 14px;
+    background-color: var(--accent-blue);
+    color: white;
+    border: none;
+    border-radius: 9999px;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.event-signup-large-btn:hover {
+    background-color: var(--accent-blue-hover);
+}
+
+.event-signup-large-btn.signed-up {
+    background-color: var(--accent-green);
+}
+
+.event-signup-large-btn.signed-up:hover {
+    background-color: #00a06a;
+}
+
+.event-signup-large-btn svg {
+    fill: white;
+}
+
+.event-grouk-link-btn {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 100%;
+    padding: 12px;
+    background-color: transparent;
+    color: var(--text-primary);
+    border: 1px solid var(--border-color);
+    border-radius: 9999px;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.event-grouk-link-btn:hover {
+    background-color: var(--bg-tertiary);
+}

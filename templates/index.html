@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Home / X</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+    <div class="container">
+        <!-- Left Sidebar -->
+        <nav class="sidebar-left">
+            <div class="logo">
+                <svg viewBox="0 0 24 24">
+                    <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                </svg>
+            </div>
+
+            <div class="nav-menu">
+                <a href="/" class="nav-item active">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M21.591 7.146L12.52 1.157c-.316-.21-.724-.21-1.04 0l-9.071 5.99c-.26.173-.409.456-.409.757v13.183c0 .502.418.913.929.913h6.638c.511 0 .929-.41.929-.913v-7.075h3.008v7.075c0 .502.418.913.929.913h6.638c.511 0 .929-.41.929-.913V7.904c0-.301-.158-.584-.408-.758zM20 20l-4.5.01v-7.097c0-.502-.418-.913-.929-.913H9.43c-.511 0-.929.41-.929.913v7.088L4 20.01V8.773l8-5.275 8 5.275V20z"/>
+                    </svg>
+                    <span>Home</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M10.25 3.75c-3.59 0-6.5 2.91-6.5 6.5s2.91 6.5 6.5 6.5c1.795 0 3.419-.726 4.596-1.904 1.178-1.177 1.904-2.801 1.904-4.596 0-3.59-2.91-6.5-6.5-6.5zm-8.5 6.5c0-4.694 3.806-8.5 8.5-8.5s8.5 3.806 8.5 8.5c0 1.986-.682 3.815-1.824 5.262l4.781 4.781-1.414 1.414-4.781-4.781c-1.447 1.142-3.276 1.824-5.262 1.824-4.694 0-8.5-3.806-8.5-8.5z"/>
+                    </svg>
+                    <span>Explore</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M19.993 9.042C19.48 5.017 16.054 2 11.996 2s-7.49 3.021-7.999 7.051L2.866 18H7.1c.463 2.282 2.481 4 4.9 4s4.437-1.718 4.9-4h4.236l-1.143-8.958zM12 20c-1.306 0-2.417-.835-2.829-2h5.658c-.412 1.165-1.523 2-2.829 2zm-6.866-4l.847-6.698C6.364 6.272 8.941 4 11.996 4s5.627 2.268 6.013 5.295L18.864 16H5.134z"/>
+                    </svg>
+                    <span>Notifications</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M1.998 5.5c0-1.381 1.119-2.5 2.5-2.5h15c1.381 0 2.5 1.119 2.5 2.5v13c0 1.381-1.119 2.5-2.5 2.5h-15c-1.381 0-2.5-1.119-2.5-2.5v-13zm2.5-.5c-.276 0-.5.224-.5.5v2.764l8 3.638 8-3.636V5.5c0-.276-.224-.5-.5-.5h-15zm15.5 5.463l-8 3.636-8-3.638V18.5c0 .276.224.5.5.5h15c.276 0 .5-.224.5-.5v-8.037z"/>
+                    </svg>
+                    <span>Messages</span>
+                </a>
+                <a href="/grouks" class="nav-item grouks-nav">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M7.501 19.917L7.471 21H.472l.029-1.027c.184-6.618 3.736-8.977 7-8.977.963 0 1.95.212 2.87.672-.761.839-1.325 1.855-1.649 2.932-.369-.093-.744-.144-1.123-.144-1.702 0-3.755 1.078-4.102 5.461l5.004.001zm9.999-6.667c1.931 0 3.5 1.568 3.5 3.5v.75H22v3.5c0 .828-.672 1.5-1.5 1.5h-8c-.828 0-1.5-.672-1.5-1.5v-3.5h1v-.75c0-1.932 1.569-3.5 3.5-3.5zm-6.667 4.25v2.5h10v-2.5h-10zm3.167-1.75v.75h3.667v-.75c0-1.012-.821-1.833-1.833-1.833s-1.834.821-1.834 1.833zM7.5 3.083c2.488 0 4.5 2.015 4.5 4.5s-2.012 4.5-4.5 4.5-4.5-2.015-4.5-4.5 2.012-4.5 4.5-4.5zm0 2.5c-1.104 0-2 .895-2 2s.896 2 2 2 2-.895 2-2-.896-2-2-2z"/>
+                    </svg>
+                    <span>Grouks</span>
+                </a>
+                <a href="#" class="nav-item grok-nav" onclick="openGrokChat()">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 17.93c-3.95-.49-7-3.85-7-7.93 0-.62.08-1.21.21-1.79L9 15v1c0 1.1.9 2 2 2v1.93zm6.9-2.54c-.26-.81-1-1.39-1.9-1.39h-1v-3c0-.55-.45-1-1-1H8v-2h2c.55 0 1-.45 1-1V7h2c1.1 0 2-.9 2-2v-.41c2.93 1.19 5 4.06 5 7.41 0 2.08-.8 3.97-2.1 5.39z"/>
+                    </svg>
+                    <span>Grok</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M4 4.5C4 3.12 5.119 2 6.5 2h11C18.881 2 20 3.12 20 4.5v18.44l-8-5.71-8 5.71V4.5zM6.5 4c-.276 0-.5.22-.5.5v14.56l6-4.29 6 4.29V4.5c0-.28-.224-.5-.5-.5h-11z"/>
+                    </svg>
+                    <span>Bookmarks</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M3 4.5C3 3.12 4.12 2 5.5 2h13C19.88 2 21 3.12 21 4.5v15c0 1.38-1.12 2.5-2.5 2.5h-13C4.12 22 3 20.88 3 19.5v-15zM5.5 4c-.28 0-.5.22-.5.5v15c0 .28.22.5.5.5h13c.28 0 .5-.22.5-.5v-15c0-.28-.22-.5-.5-.5h-13zM16 10H8V8h8v2zm-8 2h8v2H8v-2z"/>
+                    </svg>
+                    <span>Lists</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M5.651 19h12.698c-.337-1.8-1.023-3.21-1.945-4.19C15.318 13.65 13.838 13 12 13s-3.317.65-4.404 1.81c-.922.98-1.608 2.39-1.945 4.19zm.486-5.56C7.627 11.85 9.648 11 12 11s4.373.85 5.863 2.44c1.477 1.58 2.366 3.8 2.632 6.46l.11 1.1H3.395l.11-1.1c.266-2.66 1.155-4.88 2.632-6.46zM12 4c-1.105 0-2 .9-2 2s.895 2 2 2 2-.9 2-2-.895-2-2-2zM8 6c0-2.21 1.791-4 4-4s4 1.79 4 4-1.791 4-4 4-4-1.79-4-4z"/>
+                    </svg>
+                    <span>Profile</span>
+                </a>
+                <a href="#" class="nav-item">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M3.75 12c0-4.56 3.69-8.25 8.25-8.25s8.25 3.69 8.25 8.25-3.69 8.25-8.25 8.25S3.75 16.56 3.75 12zM12 1.75C6.34 1.75 1.75 6.34 1.75 12S6.34 22.25 12 22.25 22.25 17.66 22.25 12 17.66 1.75 12 1.75zm-4.75 11.5c.69 0 1.25-.56 1.25-1.25s-.56-1.25-1.25-1.25S6 11.31 6 12s.56 1.25 1.25 1.25zm9.5 0c.69 0 1.25-.56 1.25-1.25s-.56-1.25-1.25-1.25-1.25.56-1.25 1.25.56 1.25 1.25 1.25zM13.25 12c0 .69-.56 1.25-1.25 1.25s-1.25-.56-1.25-1.25.56-1.25 1.25-1.25 1.25.56 1.25 1.25z"/>
+                    </svg>
+                    <span>More</span>
+                </a>
+            </div>
+
+            <button class="post-btn">Post</button>
+
+            <div class="user-menu">
+                <img src="/static/profile.jpg" class="user-avatar-img" alt="Profile">
+                <div class="user-info">
+                    <div class="user-name">Guillem Llopis</div>
+                    <div class="user-handle">@guillermollopis</div>
+                </div>
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor">
+                    <path d="M3 12c0-1.1.9-2 2-2s2 .9 2 2-.9 2-2 2-2-.9-2-2zm9 2c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2zm7 0c1.1 0 2-.9 2-2s-.9-2-2-2-2 .9-2 2 .9 2 2 2z"/>
+                </svg>
+            </div>
+        </nav>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="main-header">
+                <h1 class="header-title">Home</h1>
+                <div class="header-tabs">
+                    <div class="header-tab active">For you</div>
+                    <div class="header-tab">Following</div>
+                </div>
+            </header>
+
+            <!-- Post Composer -->
+            <div class="post-composer">
+                <img src="/static/profile.jpg" class="user-avatar-img" alt="Profile">
+                <div class="composer-input">
+                    <textarea rows="2" placeholder="What is happening?!"></textarea>
+                    <div class="composer-actions">
+                        <div class="composer-icons">
+                            <div class="composer-icon">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M3 5.5C3 4.119 4.119 3 5.5 3h13C19.881 3 21 4.119 21 5.5v13c0 1.381-1.119 2.5-2.5 2.5h-13C4.119 21 3 19.881 3 18.5v-13zM5.5 5c-.276 0-.5.224-.5.5v9.086l3-3 3 3 5-5 3 3V5.5c0-.276-.224-.5-.5-.5h-13zM19 15.414l-3-3-5 5-3-3-3 3V18.5c0 .276.224.5.5.5h13c.276 0 .5-.224.5-.5v-3.086zM9.75 7C8.784 7 8 7.784 8 8.75s.784 1.75 1.75 1.75 1.75-.784 1.75-1.75S10.716 7 9.75 7z"/>
+                                </svg>
+                            </div>
+                            <div class="composer-icon">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M3 5.5C3 4.119 4.12 3 5.5 3h13C19.88 3 21 4.119 21 5.5v13c0 1.381-1.12 2.5-2.5 2.5h-13C4.12 21 3 19.881 3 18.5v-13zM5.5 5c-.28 0-.5.224-.5.5v13c0 .276.22.5.5.5h13c.28 0 .5-.224.5-.5v-13c0-.276-.22-.5-.5-.5h-13zM18 10.711V9.25h-3.74v5.5h1.44v-1.719h1.7V11.57h-1.7v-.859H18zM11.79 9.25h1.44v5.5h-1.44v-5.5zm-3.07 1.375c.34 0 .77.172.77.172l.54-1.094S9.5 9.25 8.72 9.25c-1.2 0-2.07.93-2.07 2.75s.87 2.75 2.07 2.75c.78 0 1.33-.453 1.33-.453l-.54-1.094s-.43.172-.77.172c-.54 0-.99-.344-.99-1.375s.45-1.375.99-1.375z"/>
+                                </svg>
+                            </div>
+                            <div class="composer-icon">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M6 5c-1.1 0-2 .895-2 2s.9 2 2 2 2-.895 2-2-.9-2-2-2zM2 7c0-2.209 1.79-4 4-4s4 1.791 4 4-1.79 4-4 4-4-1.791-4-4zm20 1H12V6h10v2zM6 15c-1.1 0-2 .895-2 2s.9 2 2 2 2-.895 2-2-.9-2-2-2zm-4 2c0-2.209 1.79-4 4-4s4 1.791 4 4-1.79 4-4 4-4-1.791-4-4zm20 1H12v-2h10v2z"/>
+                                </svg>
+                            </div>
+                            <div class="composer-icon">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M8 9.5C8 8.119 8.672 7 9.5 7S11 8.119 11 9.5 10.328 12 9.5 12 8 10.881 8 9.5zm6.5 2.5c.828 0 1.5-1.119 1.5-2.5S15.328 7 14.5 7 13 8.119 13 9.5s.672 2.5 1.5 2.5zM12 16c-2.224 0-3.021-2.227-3.051-2.316l-1.897.633c.05.15 1.271 3.684 4.949 3.684s4.898-3.533 4.949-3.684l-1.896-.638c-.033.095-.83 2.322-3.054 2.322zm10.25-4.001c0 5.652-4.598 10.25-10.25 10.25S1.75 17.652 1.75 12 6.348 1.75 12 1.75 22.25 6.348 22.25 12zm-2 0c0-4.549-3.701-8.25-8.25-8.25S3.75 7.451 3.75 12s3.701 8.25 8.25 8.25 8.25-3.701 8.25-8.25z"/>
+                                </svg>
+                            </div>
+                            <div class="composer-icon">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M6 3V2h2v1h6V2h2v1h1.5C18.88 3 20 4.119 20 5.5v2h-2v-2c0-.276-.22-.5-.5-.5H16v1h-2V5H8v1H6V5H4.5c-.28 0-.5.224-.5.5v12c0 .276.22.5.5.5h3v2h-3C3.12 20 2 18.881 2 17.5v-12C2 4.119 3.12 3 4.5 3H6zm9.5 8c-2.49 0-4.5 2.015-4.5 4.5s2.01 4.5 4.5 4.5 4.5-2.015 4.5-4.5-2.01-4.5-4.5-4.5zM9 15.5C9 11.91 11.91 9 15.5 9s6.5 2.91 6.5 6.5-2.91 6.5-6.5 6.5S9 19.09 9 15.5zm5.5-2.5h2v2.086l1.71 1.707-1.42 1.414-2.29-2.293V13z"/>
+                                </svg>
+                            </div>
+                            <div class="composer-icon">
+                                <svg viewBox="0 0 24 24">
+                                    <path d="M12 7c-1.93 0-3.5 1.57-3.5 3.5S10.07 14 12 14s3.5-1.57 3.5-3.5S13.93 7 12 7zm0 5c-.827 0-1.5-.673-1.5-1.5S11.173 9 12 9s1.5.673 1.5 1.5S12.827 12 12 12zm0-10c-4.687 0-8.5 3.813-8.5 8.5 0 5.967 7.621 11.116 7.945 11.332l.555.37.555-.37c.324-.216 7.945-5.365 7.945-11.332C20.5 5.813 16.687 2 12 2zm0 17.77c-1.665-1.241-6.5-5.196-6.5-9.27C5.5 6.916 8.416 4 12 4s6.5 2.916 6.5 6.5c0 4.073-4.835 8.028-6.5 9.27z"/>
+                                </svg>
+                            </div>
+                        </div>
+                        <button class="composer-submit">Post</button>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Feed Posts - Will be populated by JavaScript -->
+            <div id="feed"></div>
+        </main>
+
+        <!-- Right Sidebar -->
+        <aside class="sidebar-right">
+            <div class="search-box">
+                <div class="search-wrapper">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M10.25 3.75c-3.59 0-6.5 2.91-6.5 6.5s2.91 6.5 6.5 6.5c1.795 0 3.419-.726 4.596-1.904 1.178-1.177 1.904-2.801 1.904-4.596 0-3.59-2.91-6.5-6.5-6.5zm-8.5 6.5c0-4.694 3.806-8.5 8.5-8.5s8.5 3.806 8.5 8.5c0 1.986-.682 3.815-1.824 5.262l4.781 4.781-1.414 1.414-4.781-4.781c-1.447 1.142-3.276 1.824-5.262 1.824-4.694 0-8.5-3.806-8.5-8.5z"/>
+                    </svg>
+                    <input type="text" class="search-input" placeholder="Search">
+                </div>
+            </div>
+
+            <!-- Trending Now -->
+            <div class="sidebar-module">
+                <h2 class="module-header">Trends for you</h2>
+                <div id="trends"></div>
+                <div class="show-more">Show more</div>
+            </div>
+
+            <!-- Suggested Grouks -->
+            <div class="sidebar-module">
+                <h2 class="module-header">Grouks you might like</h2>
+                <div id="suggested-grouks"></div>
+            </div>
+
+            <!-- Existing Grouks -->
+            <div class="sidebar-module">
+                <h2 class="module-header">Your Grouks</h2>
+                <div id="existing-grouks"></div>
+            </div>
+        </aside>
+    </div>
+
+    <!-- Create Grouk Modal -->
+    <div class="modal-overlay" id="create-modal">
+        <div class="modal">
+            <div class="modal-header">
+                <div class="modal-close" onclick="closeModal()">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M10.59 12L4.54 5.96l1.42-1.42L12 10.59l6.04-6.05 1.42 1.42L13.41 12l6.05 6.04-1.42 1.42L12 13.41l-6.04 6.05-1.42-1.42L10.59 12z"/>
+                    </svg>
+                </div>
+                <h2 class="modal-title">Create a Grouk</h2>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label class="form-label">Create a Grouk from:</label>
+                    <input type="text" class="form-input" id="grouk-topic" readonly>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Name your Grouk</label>
+                    <input type="text" class="form-input" id="grouk-name" placeholder="Enter a name">
+                    <p class="form-hint">Choose a name that reflects the community's focus</p>
+                </div>
+                <div class="form-group">
+                    <label class="form-label">Description</label>
+                    <textarea class="form-input" id="grouk-description" placeholder="What's this Grouk about?"></textarea>
+                </div>
+                <div class="toggle-group">
+                    <div class="toggle-label">
+                        <span class="toggle-title">Public Grouk</span>
+                        <span class="toggle-description">Anyone can see and join this Grouk</span>
+                    </div>
+                    <div class="toggle active" id="privacy-toggle" onclick="togglePrivacy()"></div>
+                </div>
+                <div class="form-group" style="margin-top: 20px;">
+                    <label class="form-label">Invite people to join</label>
+                    <div class="invite-search-box">
+                        <input type="text" class="form-input" id="invite-search" placeholder="Search by @username">
+                    </div>
+                    <div class="invited-users" id="invited-users">
+                        <div class="invited-user">
+                            <div class="user-avatar" style="width:32px;height:32px;font-size:11px;">JD</div>
+                            <span>@johndoe</span>
+                            <button class="remove-invite" onclick="removeInvite(this)">×</button>
+                        </div>
+                        <div class="invited-user">
+                            <div class="user-avatar" style="width:32px;height:32px;font-size:11px;">SJ</div>
+                            <span>@sarahjane</span>
+                            <button class="remove-invite" onclick="removeInvite(this)">×</button>
+                        </div>
+                    </div>
+                    <p class="form-hint">Invited people will receive a notification to join</p>
+                </div>
+            </div>
+            <div class="modal-footer">
+                <button class="submit-btn" onclick="createGrouk()">Create Grouk & Send Invites</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Preview Tooltip -->
+    <div class="preview-tooltip" id="preview-tooltip">
+        <div class="preview-header">
+            <span class="preview-title" id="preview-title"></span>
+            <span class="preview-estimate" id="preview-estimate"></span>
+        </div>
+        <p class="preview-body" id="preview-body"></p>
+        <p class="preview-related">Related: <span id="preview-tags"></span></p>
+    </div>
+
+    <!-- Grok AI Chat Modal -->
+    <div class="modal-overlay" id="grok-modal">
+        <div class="modal grok-modal">
+            <div class="modal-header">
+                <div class="modal-close" onclick="closeGrokChat()">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M10.59 12L4.54 5.96l1.42-1.42L12 10.59l6.04-6.05 1.42 1.42L13.41 12l6.05 6.04-1.42 1.42L12 13.41l-6.04 6.05-1.42-1.42L10.59 12z"/>
+                    </svg>
+                </div>
+                <h2 class="modal-title">
+                    <svg viewBox="0 0 24 24" width="24" height="24" style="fill: var(--accent-blue); margin-right: 8px;">
+                        <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2z"/>
+                    </svg>
+                    Ask Grok for Grouk Recommendations
+                </h2>
+            </div>
+            <div class="grok-chat-container">
+                <div class="grok-messages" id="grok-messages">
+                    <div class="grok-message grok-ai">
+                        <div class="grok-avatar">G</div>
+                        <div class="grok-bubble">
+                            <p>Hi! I'm Grok. I can help you find the perfect Grouk community based on your interests.</p>
+                            <p>What topics are you passionate about? Or describe the kind of community you're looking for.</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="grok-input-container">
+                    <input type="text" class="grok-input" id="grok-input" placeholder="Ask Grok about communities...">
+                    <button class="grok-send" onclick="sendGrokMessage()">
+                        <svg viewBox="0 0 24 24" width="20" height="20">
+                            <path d="M2.504 21.866l.526-2.108C3.04 19.719 4 15.823 4 12s-.96-7.719-.97-7.757l-.527-2.109L22.236 12 2.504 21.866zM5.981 13c-.072 1.962-.34 3.833-.583 5.183L17.764 12 5.398 5.818c.242 1.349.51 3.221.583 5.183H10v2H5.981z"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="/static/data.js"></script>
+    <script src="/static/script.js"></script>
+</body>
+</html>
